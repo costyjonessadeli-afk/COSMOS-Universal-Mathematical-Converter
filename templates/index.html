@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>COSMOS Universal PDF to Word Converter</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="top"><div class="brand-mark">C</div><div><strong>COSMOS</strong><span>UNIVERSAL MATHEMATICAL PDF TO WORD CONVERTER</span></div><div class="status"><i></i> LOCAL WORKSPACE</div></header>
+<main>
+<section class="intro"><p class="eyebrow">DOCUMENT RECONSTRUCTION WORKSPACE</p><h1>Turn mathematical PDFs into<br><em>editable Word documents.</em></h1><p class="sub">Convert, preserve and review academic documents with a mathematics-aware workflow.</p></section>
+<section class="panel">
+<form id="convertForm">
+<label class="drop" id="dropZone">
+<input type="file" id="pdf" name="pdf" accept="application/pdf,.pdf" required>
+<span class="upload-icon">↑</span><b>Drop your PDF here</b><span>or click to browse · PDF only · up to 100 MB</span><small id="fileName">No file selected</small>
+</label>
+<div class="settings">
+<div><label for="mode">CONVERSION MODE</label><select id="mode" name="mode"><option value="balanced">Exact layout & editable content</option><option value="math">Mathematical accuracy</option><option value="appearance">Original appearance</option></select></div>
+<label class="toggle"><input type="checkbox" id="ocr" name="ocr"><span class="switch"></span><span><b>Enable OCR</b><small>For scanned or image-based pages</small></span></label>
+</div>
+<button class="primary" id="convertBtn" type="submit">Convert PDF to Word <span>→</span></button>
+</form>
+<div id="progress" class="progress hidden"><div class="spinner"></div><div><b>Processing your document</b><small>Extracting content and reconstructing the Word file…</small></div></div>
+<div id="result" class="result hidden"></div>
+</section>
+<section class="features"><div><b>01 / EXTRACT</b><span>Text, page structure and images</span></div><div><b>02 / RECOGNIZE</b><span>OCR and optional Mathpix equations</span></div><div><b>03 / RECONSTRUCT</b><span>Editable DOCX with quality report</span></div></section>
+<footer> COSMOS · Your files are processed by this server. Review mathematical output before academic use.</footer>
+</main>
+<script src="/static/app.js"></script>
+</body></html>
