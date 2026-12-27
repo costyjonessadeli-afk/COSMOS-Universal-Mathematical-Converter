@@ -1,7 +1,1 @@
-services:
-  cosmos:
-    build: .
-    ports: ["5000:5000"]
-    env_file: .env
-    volumes: ["./storage:/app/storage"]
-    restart: unless-stopped
+CMD ["sh", "-c", "gunicorn --bind 0.0.0.0:${PORT:-5000} --workers 2 --timeout 300 app:app"]
