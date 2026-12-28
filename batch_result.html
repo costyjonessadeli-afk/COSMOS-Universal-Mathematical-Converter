@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block content %}
+<div class="result-head"><div class="eyebrow">BATCH CONVERSION FINISHED</div><h1>Your conversion results</h1><p>Each PDF was processed independently. Successful Word documents and their JSON quality reports are included in the ZIP archive.</p></div>
+<div class="metrics"><div><strong>{{ results|selectattr('ok')|list|length }}</strong><span>Converted</span></div><div><strong>{{ results|rejectattr('ok')|list|length }}</strong><span>Failed</span></div><div><strong>{{ results|length }}</strong><span>Files selected</span></div><div><strong>{{ mode }}</strong><span>Conversion mode</span></div></div>
+{% if batch_id %}<div class="download-card"><div class="doc-icon">ZIP</div><div class="file-meta"><strong>Converted Word documents</strong><small>All successful DOCX files plus individual quality reports</small></div><a class="primary download" href="{{ url_for('main.download_batch', batch_id=batch_id) }}">Download all →</a></div>{% endif %}
+<h2>File-by-file results</h2>
+{% for item in results %}<div class="report-block {% if not item.ok %}warning{% endif %}"><h3>{% if item.ok %}✓{% else %}⚠{% endif %} {{ item.filename }}</h3>{% if item.ok %}<p><b>Output:</b> {{ item.output_name }} · {{ item.report.output_bytes|filesizeformat }}</p><p><b>Pages:</b> {{ item.report.pages_processed }} · <b>Engine:</b> {{ item.report.engine }}</p><p>{{ item.report.notes }}</p><a href="{{ url_for('main.download', job_id=item.job_id) }}">Download this Word document</a>{% else %}<p>{{ item.error }}</p>{% endif %}</div>{% endfor %}
+<a class="back-link" href="{{ url_for('main.index') }}">← Convert more PDFs</a>
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block content %}
+<div class="result-head"><div class="eyebrow">CONVERSION COMPLETE</div><h1>Your Word document is ready.</h1><p>The DOCX has been generated. Review the report before using the document for teaching, publication or assessment.</p></div>
+<section class="download-card"><div class="doc-icon">W</div><div class="file-meta"><strong>{{ filename }}</strong><small>{{ report.output_bytes|filesizeformat }} • {{ report.engine }}</small></div><a class="primary download" href="{{ url_for('main.download', job_id=job_id) }}">Download DOCX →</a></section>
+<h2>Conversion quality report</h2><div class="metrics"><div><strong>{{ report.pages_processed }}</strong><span>Pages processed</span></div><div><strong>{{ report.images_preserved }}</strong><span>Images</span></div><div><strong>{{ report.tables_identified }}</strong><span>Tables detected</span></div><div><strong>{{ report.pages_requiring_review|length }}</strong><span>Pages flagged</span></div></div>
+<div class="report-block"><h3>Processing details</h3><p><b>Mode:</b> {{ report.mode }} &nbsp; <b>Engine:</b> {{ report.engine }}</p><p>{{ report.notes }}</p><p><b>Equations identified:</b> {{ report.equations_identified }}</p></div>
+{% if report.recognition_warnings %}<div class="report-block warning"><h3>Recognition warnings</h3><ul>{% for warning in report.recognition_warnings %}<li>{{ warning }}</li>{% endfor %}</ul></div>{% endif %}
+{% if report.pages_requiring_review %}<div class="report-block warning"><h3>Pages requiring review</h3><p>{{ report.pages_requiring_review|join(", ") }}</p></div>{% endif %}
+<a class="back-link" href="{{ url_for('main.index') }}">← Convert another PDF</a>
+{% endblock %}

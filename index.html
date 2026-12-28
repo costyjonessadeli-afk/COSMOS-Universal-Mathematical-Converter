@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block content %}
+<section class="hero"><div class="eyebrow">PDF → EDITABLE WORD</div><h1>Make mathematical PDFs<br><em>editable again.</em></h1><p>Convert one PDF or a batch of worksheets, examinations, lecture notes and research documents into Microsoft Word files.</p></section>
+<section class="workspace">
+<form id="convert-form" action="{{ url_for('main.convert') }}" method="post" enctype="multipart/form-data">
+<label class="dropzone" id="dropzone"><input id="pdf-input" type="file" name="pdfs" accept="application/pdf,.pdf" multiple required><span class="upload-icon">↑</span><strong>Drop one or multiple PDFs here</strong><span class="muted">or click to browse • Select multiple PDF files • up to 100 MB total</span><span id="file-name" class="file-name">No files selected</span></label>
+<div class="settings"><div><label class="field-label" for="mode">CONVERSION PRIORITY</label><select name="mode" id="mode"><option value="balanced">Exact layout + editable content</option><option value="math">Mathematical accuracy</option><option value="appearance">Original appearance + editable OCR</option></select></div><div class="privacy"><span class="lock">⌑</span><span><b>Private processing</b><small>Files are processed on this server instance.</small></span></div></div>
+<button class="primary" type="submit" id="submit-btn">Convert selected PDFs to Word <span>→</span></button>
+<div class="progress-wrap" id="progress-wrap"><div class="progress"><i></i></div><small>Processing your PDF batch… Please keep this tab open.</small></div>
+</form></section>
+<section class="features"><div><b>01 / BATCH PROCESSING</b><p>Select several PDFs at once. Each document is converted separately.</p></div><div><b>02 / MATH RECOGNITION</b><p>Optional Mathpix integration and best-effort native Word equation support.</p></div><div><b>03 / QUALITY REPORT</b><p>Review each file's warnings and identify pages that need proofreading.</p></div></section>
+<div class="notice"><b>Accuracy note</b> Complex equations, handwriting, matrices and nested notation may require manual review. No OCR system can guarantee perfect mathematical reconstruction.</div>
+{% endblock %}

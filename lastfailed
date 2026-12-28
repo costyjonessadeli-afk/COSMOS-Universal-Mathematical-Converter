@@ -1,0 +1,4 @@
+{
+  "tests/test_batch_upload.py": true,
+  "tests/test_smoke.py": true
+}
